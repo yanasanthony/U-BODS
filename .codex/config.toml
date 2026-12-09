@@ -1,0 +1,97 @@
+# ==============================================================================
+# 1. Core model and inference settings
+# ==============================================================================
+# The model used by the main agent by default (sub-agents inherit this setting by default if no model is specified separately for them)
+model = "gpt-6.1-sol"
+
+# Default reasoning intensity
+model_reasoning_effort = "high"
+
+# Reasoning summary display verbosity
+model_reasoning_summary = "none"
+
+# ==============================================================================
+# 2. Approval policies and sandbox security permissions (project-level default boundaries)
+# ==============================================================================
+# Approval policy for command execution and file modification:
+# - "untrusted"：Only automatically run known-safe read-only commands; all others require confirmation (safest).
+# - "on-request"：The model requests permissions on demand (recommended balanced mode)
+# - "never"：Fully automatic execution, no pop-up prompts
+approval_policy = "on-request"
+
+# Default sandbox isolation mode:
+# - "read-only"：Only file reading is allowed.
+# - "workspace-write"：Allow read and write access to the current project workspace and temporary directory; out-of-bounds modifications are prohibited (recommended).
+# - "danger-full-access"：Full access to the system (use with caution)
+sandbox_mode = "workspace-write"
+
+# Fine-grained configuration of the writable sandbox in the workspace
+[sandbox_workspace_write]
+# Whether to allow processes in the sandbox to access the network
+network_access = true
+
+# ==============================================================================
+# 3. Feature toggle (enable multi-agent and experimental features)
+# ==============================================================================
+[features]
+# Enable multi agent
+multi_agent = true
+# Enable the built-in web search tool
+web_search_request = true
+
+# ==============================================================================
+# 4. Multi-agent (Sub-agents) scheduling configuration
+# ==============================================================================
+[agents]
+# The maximum number of threads for sub-agents allowed to run concurrently
+max_threads = 2
+
+# The maximum depth of nested sub-agent calls
+max_depth = 1
+
+# Maximum execution timeout for a single sub-agent task (seconds)
+job_max_runtime_seconds = 600
+
+# ==============================================================================
+# 5. Project documentation and environment context
+# ==============================================================================
+# Maximum byte limit when reading AGENTS.md (default 32768, i.e., 32KB; can be increased appropriately if the project specification document is long)
+# project_doc_max_bytes = 65536
+
+# Additional instruction filenames to load (Codex automatically reads AGENTS.md by default; other existing specification files can be added here)
+# project_doc_fallback_filenames = ["CLAUDE.md", "CONTRIBUTING.md"]
+
+# Shell environment variable inheritance strategy
+[shell_environment_policy]
+# "all" inherits all environment variables of the current terminal; "core" inherits only the basic path variables (to prevent accidental leakage of sensitive keys)
+inherit = "all"
+# Explicitly exclude sensitive environment variables from being passed to the model and child processes (wildcards supported)
+exclude = ["AWS_SECRET_*", "*_PRIVATE_KEY", "PROD_DB_*"]
+
+# ==============================================================================
+# 6. Project-specific MCP server
+# ==============================================================================
+# ArXiv paper search
+[mcp_servers.arxiv]
+command = "/home/mymacstudio/miniforge3/envs/r-env/bin/uvx"
+args = ["arxiv-mcp-server", "--storage-path", "/home/mymacstudio/Algorithm/U-BODS/pdf/search"]
+startup_timeout_sec = 60
+
+# PubMed literature search
+[mcp_servers.pubmed]
+command = "/home/mymacstudio/miniforge3/envs/r-env/bin/uvx"
+args = ["pubmedmcp@latest"]
+startup_timeout_sec = 60
+
+[mcp_servers.pubmed.env]
+UV_PRERELEASE = "allow"
+UV_PYTHON = "3.12"
+
+# Semantic Scholar Academic Search
+[mcp_servers.semantic-scholar]
+command = "/home/mymacstudio/miniforge3/envs/r-env/bin/uvx"
+args = ["s2-mcp-server"]
+startup_timeout_sec = 60
+
+[mcp_servers.semantic-scholar.env]
+SEMANTIC_SCHOLAR_API_KEY = ""

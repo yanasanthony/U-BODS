@@ -1,0 +1,37 @@
+# ==============================================================================
+# 1. Basic identification and scheduling description
+# ==============================================================================
+# The unique invocation name of the sub-agent
+name = "researcher"
+
+# Scheduling trigger description
+description = """
+Focus on reading or searching research plans, research literature, and technical documentation and form a knowledge chain. 
+Not responsible for writing or modifying any files.
+"""
+
+# ==============================================================================
+# 2. Model and reasoning strategy
+# ==============================================================================
+model = "gpt-5.6-sol"
+model_reasoning_effort = "medium"
+model_reasoning_summary = "none"
+
+# ==============================================================================
+# 3. Permissions and sandbox isolation 
+# ==============================================================================
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+
+# ==============================================================================
+# 4. Feature toggle
+# ==============================================================================
+[features]
+web_search_request = true
+
+# ==============================================================================
+# 5. Instructions
+# ==============================================================================
+developer_instructions = """
+The details of this sub-agent have been recorded in AGENTS.md.
+"""
