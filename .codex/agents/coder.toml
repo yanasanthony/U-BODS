@@ -5,10 +5,8 @@
 name = "coder"
 
 # Scheduling trigger description
-description = """
-Focus on reading or searching research plans, research literature, and technical documentation and form a knowledge chain. 
-Not responsible for writing or modifying any files.
-"""
+description = "The sub-agent responsible for writing and modifying code."
+developer_instructions = "The details of this sub-agent have been recorded in AGENTS.md."
 
 # ==============================================================================
 # 2. Model and reasoning strategy
@@ -28,10 +26,3 @@ approval_policy = "on-request"
 # ==============================================================================
 [features]
 web_search_request = false
-
-# ==============================================================================
-# 5. Instructions
-# ==============================================================================
-developer_instructions = """
-The details of this sub-agent have been recorded in AGENTS.md.
-"""
