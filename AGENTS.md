@@ -75,6 +75,7 @@ U-BODS
 │  ├─ library/              # Project-specific R package installation directory.
 │  └─ settings.json         # R project-level configuration information.
 ├─ tmp/                     # Temporary files generated during the AI thinking process.
+├─ memory/                  # Store memories formed during the AI thinking process.
 │
 ├─ data/                    # Simulated patient-level data
 ├─ design/                  # Trial algorithm.
