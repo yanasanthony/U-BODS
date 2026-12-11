@@ -4,10 +4,14 @@
 # The unique invocation name of the sub-agent
 name = "researcher"
 
-# Scheduling trigger description
+# Scheduling trigger description and instructions
 description = """
 Focus on reading or searching research plans, research literature, and technical documentation and form a knowledge chain. 
 Not responsible for writing or modifying any files.
+"""
+
+developer_instructions = """
+The details of this sub-agent have been recorded in AGENTS.md.
 """
 
 # ==============================================================================
@@ -28,10 +32,3 @@ approval_policy = "on-request"
 # ==============================================================================
 [features]
 web_search_request = true
-
-# ==============================================================================
-# 5. Instructions
-# ==============================================================================
-developer_instructions = """
-The details of this sub-agent have been recorded in AGENTS.md.
-"""

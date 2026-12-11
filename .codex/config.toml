@@ -10,6 +10,9 @@ model_reasoning_effort = "high"
 # Reasoning summary display verbosity
 model_reasoning_summary = "none"
 
+# Enable the built-in web search tool
+web_search = "live"
+
 # ==============================================================================
 # 2. Approval policies and sandbox security permissions (project-level default boundaries)
 # ==============================================================================
@@ -31,18 +34,11 @@ sandbox_mode = "workspace-write"
 network_access = true
 
 # ==============================================================================
-# 3. Feature toggle (enable multi-agent and experimental features)
-# ==============================================================================
-[features]
-# Enable multi agent
-multi_agent = true
-# Enable the built-in web search tool
-web_search_request = true
-
-# ==============================================================================
-# 4. Multi-agent (Sub-agents) scheduling configuration
+# 3. Multi-agent (Sub-agents) scheduling configuration
 # ==============================================================================
 [agents]
+# Enable multi agent
+enabled = true
 # The maximum number of threads for sub-agents allowed to run concurrently
 max_threads = 2
 
@@ -53,7 +49,7 @@ max_depth = 1
 job_max_runtime_seconds = 600
 
 # ==============================================================================
-# 5. Project documentation and environment context
+# 4. Project documentation and environment context
 # ==============================================================================
 # Maximum byte limit when reading AGENTS.md (default 32768, i.e., 32KB; can be increased appropriately if the project specification document is long)
 # project_doc_max_bytes = 65536
@@ -69,7 +65,7 @@ inherit = "all"
 exclude = ["AWS_SECRET_*", "*_PRIVATE_KEY", "PROD_DB_*"]
 
 # ==============================================================================
-# 6. Project-specific MCP server
+# 5. Project-specific MCP server
 # ==============================================================================
 # ArXiv paper search
 [mcp_servers.arxiv]
@@ -78,14 +74,14 @@ args = ["arxiv-mcp-server", "--storage-path", "/home/mymacstudio/Algorithm/U-BOD
 startup_timeout_sec = 60
 
 # PubMed literature search
-[mcp_servers.pubmed]
-command = "/home/mymacstudio/miniforge3/envs/r-env/bin/uvx"
-args = ["pubmedmcp@latest"]
-startup_timeout_sec = 60
+#[mcp_servers.pubmed]
+#command = "/home/mymacstudio/miniforge3/envs/r-env/bin/uvx"
+#args = ["pubmedmcp@latest"]
+#startup_timeout_sec = 60
 
-[mcp_servers.pubmed.env]
-UV_PRERELEASE = "allow"
-UV_PYTHON = "3.12"
+#[mcp_servers.pubmed.env]
+#UV_PRERELEASE = "allow"
+#UV_PYTHON = "3.12"
 
 # Semantic Scholar Academic Search
 [mcp_servers.semantic-scholar]
