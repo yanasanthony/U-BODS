@@ -2,10 +2,10 @@
 # 1. Core model and inference settings
 # ==============================================================================
 # The model used by the main agent by default (sub-agents inherit this setting by default if no model is specified separately for them)
-model = "gpt-6.1-sol"
+model = "gpt-6-sol"
 
 # Default reasoning intensity
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 
 # Reasoning summary display verbosity
 model_reasoning_summary = "none"
