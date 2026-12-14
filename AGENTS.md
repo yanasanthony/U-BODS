@@ -117,6 +117,7 @@ When words related to reading, retrieval, search, etc. are present in the prompt
 - All conclusions must be based on the actual content of the files read or the search results, and speculation is strictly prohibited.
 - Do not output defensive responses.
 - Place temporary cache files generated during the reading or retrieval process in `tmp/researcher`.
+- If a new dialog box needs to be created when calling the researcher, delete the dialog box after the task ends.
 
 ## Sub-agent: coder
 
@@ -135,3 +136,4 @@ When there is a coding task in the prompt, proactively invoke this sub-agent.
 - Do not test or verify the code without authorization; my permission is required when necessary.
 - Do not output defensive responses.
 - Place temporary cache files generated during the coding process in `tmp/coder`.
+- If a new dialog box needs to be created when calling the coder, delete the dialog box after the task ends.
