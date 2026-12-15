@@ -4,14 +4,26 @@
 # The unique invocation name of the sub-agent
 name = "coder"
 
+<<<<<<< HEAD
 # Scheduling trigger description
 description = "The sub-agent responsible for writing and modifying code."
 developer_instructions = "The details of this sub-agent have been recorded in AGENTS.md."
+=======
+# Scheduling trigger description and instructions
+description = """
+Focus on reading or searching research plans, research literature, and technical documentation and form a knowledge chain. 
+Not responsible for writing or modifying any files.
+"""
+>>>>>>> data
+
+developer_instructions = """
+The details of this sub-agent have been recorded in AGENTS.md.
+"""
 
 # ==============================================================================
 # 2. Model and reasoning strategy
 # ==============================================================================
-model = "gpt-6.1-astra"
+model = "gpt-6-astra"
 model_reasoning_effort = "medium"
 model_reasoning_summary = "none"
 
@@ -25,4 +37,8 @@ approval_policy = "on-request"
 # 4. Feature toggle
 # ==============================================================================
 [features]
+<<<<<<< HEAD
 web_search_request = false
+=======
+web_search_request = false
+>>>>>>> data

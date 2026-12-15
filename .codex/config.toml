@@ -39,7 +39,10 @@ network_access = true
 [agents]
 # Enable multi agent
 enabled = true
+<<<<<<< HEAD
 
+=======
+>>>>>>> data
 # The maximum number of threads for sub-agents allowed to run concurrently
 max_threads = 2
 
